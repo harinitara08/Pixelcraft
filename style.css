@@ -1,0 +1,267 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: system-ui, sans-serif;
+  user-select: none;
+}
+
+.toolbar,
+.preview-panel,
+.timeline {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  max-width: 980px;
+}
+
+.tool-btn,
+.toggle-btn,
+.action-btn,
+.danger-btn,
+.primary-btn,
+.grid-select {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tool-btn:hover,
+.toggle-btn:hover,
+.action-btn:not(:disabled):hover,
+.grid-select:hover {
+  background-color: #334155;
+}
+
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tool-btn.active {
+  background-color: #6366f1;
+  border-color: #818cf8;
+  color: #ffffff;
+}
+
+.toggle-btn.active {
+  background-color: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+  color: #bae6fd;
+}
+
+.primary-btn {
+  background-color: #10b981;
+  border-color: #34d399;
+  color: #052e16;
+}
+
+.primary-btn:hover {
+  background-color: #059669;
+  color: #ffffff;
+}
+
+.danger-btn {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+}
+
+.danger-btn:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+#color-picker {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.swatches {
+  display: flex;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.swatch:hover,
+.swatch.active {
+  transform: scale(1.15);
+}
+
+.swatch.active {
+  border-color: #ffffff;
+}
+
+.workspace {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.editor-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+#pixel-canvas {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.canvas-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+#coords {
+  color: #94a3b8;
+}
+
+.save-status {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.preview-panel {
+  width: 170px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.preview-panel h2 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+}
+
+#preview-canvas {
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+
+.fps-label {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+#fps-slider {
+  width: 100%;
+  accent-color: #6366f1;
+  cursor: pointer;
+}
+
+.preview-panel .action-btn {
+  width: 100%;
+}
+
+.timeline {
+  width: 100%;
+  max-width: 700px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.frames-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.frame-thumb {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  background-color: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.frame-thumb.active {
+  border-color: #6366f1;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+}
+
+.frame-thumb canvas {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+}
+
+.frame-num {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}

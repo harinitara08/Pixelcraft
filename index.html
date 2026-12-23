@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelCraft</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>PixelCraft 👾</h1>
+
+  <!-- Toolbar: Tools, Modes, Color Picker, Swatches, History, Grid, Export -->
+  <div class="toolbar">
+    <button class="tool-btn active" data-tool="pen" title="Pen (B)">✏️ Pen</button>
+    <button class="tool-btn" data-tool="eraser" title="Eraser (E)">🧹 Erase</button>
+    <button class="tool-btn" data-tool="bucket" title="Paint Bucket (G)">🪣 Fill</button>
+    <button class="tool-btn" data-tool="eyedropper" title="Pick Color (I)">💧 Pick</button>
+
+    <button id="mirror-btn" class="toggle-btn" title="Mirror Symmetry (M)">🪞 Mirror</button>
+    <button id="onion-btn" class="toggle-btn" title="Onion Skinning (O)">🧅 Onion</button>
+
+    <input type="color" id="color-picker" value="#6366f1" title="Custom Color">
+
+    <div class="swatches" id="swatches"></div>
+
+    <select id="grid-size-select" class="grid-select" title="Canvas Resolution">
+      <option value="16" selected>16 × 16</option>
+      <option value="24">24 × 24</option>
+      <option value="32">32 × 32</option>
+    </select>
+
+    <button id="undo-btn" class="action-btn" title="Undo (Ctrl+Z)" disabled>↩️ Undo</button>
+    <button id="redo-btn" class="action-btn" title="Redo (Ctrl+Y)" disabled>↪️ Redo</button>
+    <button id="clear-btn" class="danger-btn">🗑️ Clear</button>
+    <button id="export-png-btn" class="primary-btn" title="Download Current Frame">💾 PNG</button>
+    <button id="export-sheet-btn" class="primary-btn" title="Download All Frames Sprite Sheet">🎞️ Sheet</button>
+  </div>
+
+  <!-- Main Workspace: Editor Canvas + Live Animation Preview -->
+  <div class="workspace">
+    <div class="editor-column">
+      <canvas id="pixel-canvas" width="512" height="512"></canvas>
+      <div class="canvas-meta">
+        <span id="coords">X: 0 | Y: 0</span>
+        <span id="save-status" class="save-status">Saved locally ✓</span>
+      </div>
+    </div>
+
+    <aside class="preview-panel">
+      <h2>Live Preview</h2>
+      <canvas id="preview-canvas" width="128" height="128"></canvas>
+      <label class="fps-label" for="fps-slider">
+        Speed: <span id="fps-value">5</span> FPS
+      </label>
+      <input type="range" id="fps-slider" min="1" max="15" value="5">
+      <button id="play-btn" class="action-btn">⏸️ Pause</button>
+    </aside>
+  </div>
+
+  <!-- Bottom Frames Timeline -->
+  <div class="timeline">
+    <div class="timeline-controls">
+      <span>🎬 Frames</span>
+      <button id="add-frame-btn" class="action-btn">+ New Frame</button>
+      <button id="dup-frame-btn" class="action-btn">📑 Duplicate</button>
+      <button id="del-frame-btn" class="danger-btn">🗑️ Delete Frame</button>
+    </div>
+    <div id="frames-strip" class="frames-strip"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
